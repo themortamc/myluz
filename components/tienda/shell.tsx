@@ -142,10 +142,7 @@ function Pie() {
         <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" rel="noopener">
           Defensa de las y los consumidores. Para reclamos ingrese aquí.
         </a>
-        {/* Cuando Marcelo pase el QR de ARCA (formulario 960), va acá como link a Data Fiscal. */}
-        <span className="datafiscal" title="Acá va el QR de Data Fiscal (formulario 960 de ARCA)">
-          Data Fiscal (QR de ARCA)
-        </span>
+        {/* Data Fiscal (QR de ARCA, F.960): se vuelve a poner cuando Marcelo lo tenga. */}
         <Link className="pie-acceso" href="/admin">
           Acceso del negocio
         </Link>
