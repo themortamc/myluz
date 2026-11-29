@@ -232,3 +232,6 @@
 .ml .ajustes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start;margin-top:8px}
 .ml .ajustes .tarjeta{width:100%}
 .ml .ajustes h2{margin:0;font-size:18px}
+
+/* Panel: pasos numerados (pestaña Mercado Pago). */
+.ml .pasos{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.5}

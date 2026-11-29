@@ -6,13 +6,14 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { useTienda } from '@/components/tienda/store';
 import { PanelImportar, PanelPedidos, PanelProductos, PanelRevendedores } from '@/components/tienda/panel';
-import { PanelAjustes } from '@/components/tienda/ajustes';
+import { PanelAjustes, PanelMercadoPago } from '@/components/tienda/ajustes';
 
 const TABS = [
   ['prod', 'Productos'],
   ['may', 'Revendedores'],
   ['imp', 'Importar productos'],
   ['ped', 'Pedidos'],
+  ['mp', 'Mercado Pago'],
   ['ajustes', 'Ajustes'],
 ] as const;
 type Tab = (typeof TABS)[number][0];
@@ -113,6 +114,7 @@ function Panel() {
         {tab === 'may' && <PanelRevendedores />}
         {tab === 'imp' && <PanelImportar />}
         {tab === 'ped' && <PanelPedidos />}
+        {tab === 'mp' && <PanelMercadoPago />}
         {tab === 'ajustes' && <PanelAjustes />}
       </section>
     </div>

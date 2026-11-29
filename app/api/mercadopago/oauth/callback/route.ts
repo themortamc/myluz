@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
   const rawSiteUrl = await getServerEnv('NEXT_PUBLIC_SITE_URL');
   const siteUrl = rawSiteUrl?.replace(/\/$/, '') ?? new URL(request.url).origin;
-  const adminPagosUrl = `${siteUrl}/admin?tab=ajustes`;
+  const adminPagosUrl = `${siteUrl}/admin?tab=mp`;
 
   try {
     const url = new URL(request.url);
