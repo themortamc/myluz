@@ -4,41 +4,40 @@
 
 @layer base {
   :root {
-    /* Fondos cálidos de marca (arena/crema): nunca blanco total. El fondo
-       general es arena claro, las tarjetas un crema apenas más luminoso
-       para conservar el contraste sin llegar al blanco. */
-    --background: 43 36% 90%;
-    --foreground: 152 25% 14%;
-    --card: 46 44% 94.5%;
-    --card-foreground: 152 25% 14%;
-    --popover: 46 44% 94.5%;
-    --popover-foreground: 152 25% 14%;
-    --primary: 151 34% 27%;
-    --primary-foreground: 45 40% 95%;
-    --secondary: 38 30% 85%;
-    --secondary-foreground: 151 34% 20%;
-    --muted: 105 14% 80%;
-    --muted-foreground: 100 6% 36%;
-    --accent: 35 42% 63%;
-    --accent-foreground: 151 34% 16%;
-    --accent-ink: 30 42% 34%;
-    --destructive: 6 58% 45%;
-    --destructive-foreground: 45 40% 95%;
-    --border: 37 22% 75%;
-    --input: 37 22% 75%;
-    --ring: 151 34% 27%;
-    --chart-1: 151 34% 34%;
-    --chart-2: 35 42% 55%;
-    --chart-3: 108 15% 60%;
-    --chart-4: 350 30% 58%;
-    --chart-5: 195 25% 35%;
-    --radius: 1.25rem;
-    --success: 151 34% 24%;
-    --success-foreground: 45 40% 95%;
-    --warning: 38 75% 48%;
-    --warning-foreground: 152 25% 14%;
-    --footer: 151 34% 27%;
-    --footer-foreground: 42 32% 90%;
+    /* Paleta del prototipo de Myluz (prototipo/public/styles.css): crema,
+       tinta y el rojo del logo apagado (#a8252f). */
+    --background: 43 45% 97%;        /* #faf8f3 */
+    --foreground: 43 14% 10%;        /* #1d1b16 */
+    --card: 0 0% 100%;
+    --card-foreground: 43 14% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 43 14% 10%;
+    --primary: 355 64% 40%;          /* #a8252f */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 42 30% 91%;
+    --secondary-foreground: 43 14% 10%;
+    --muted: 42 30% 92%;
+    --muted-foreground: 39 10% 38%;  /* #6b6457 */
+    --accent: 356 52% 94%;           /* #f7e6e7 */
+    --accent-foreground: 355 64% 33%;
+    --accent-ink: 355 64% 33%;       /* #8c1f28 */
+    --destructive: 3 73% 41%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 42 30% 87%;            /* #e8e2d4 */
+    --input: 42 30% 87%;
+    --ring: 355 64% 40%;
+    --chart-1: 355 64% 40%;
+    --chart-2: 150 60% 30%;
+    --chart-3: 39 10% 55%;
+    --chart-4: 232 66% 54%;
+    --chart-5: 38 90% 47%;
+    --radius: 0.875rem;
+    --success: 150 60% 30%;          /* #1f7a4d */
+    --success-foreground: 0 0% 100%;
+    --warning: 38 90% 40%;
+    --warning-foreground: 43 14% 10%;
+    --footer: 356 56% 23%;           /* #5c1a1f */
+    --footer-foreground: 354 60% 90%;
   }
 
   .dark {
@@ -71,29 +70,22 @@
   body {
     @apply bg-background text-foreground;
     overflow-x: clip;
-    /* Base cálida viva: dos velos radiales (salvia arriba, arcilla abajo)
-       + grano de papel. Ninguna zona queda en plano vacío ni en blanco. */
-    background-image:
-      radial-gradient(1100px 480px at 12% -6%, hsl(108 22% 76% / 0.35), transparent 62%),
-      radial-gradient(900px 520px at 88% 8%, hsl(35 45% 70% / 0.22), transparent 60%),
-      radial-gradient(1000px 700px at 50% 115%, hsl(35 40% 72% / 0.20), transparent 62%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42 0 0 0 0 0.44 0 0 0 0 0.38 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
-    font-weight: 600;
+    font-weight: 700;
   }
 }
 
 @layer utilities {
   .text-mono {
-    font-family: var(--font-mono), ui-monospace, monospace;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   .font-display {
-    font-family: var(--font-display), 'Georgia', serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
   .font-script {
-    font-family: var(--font-script), system-ui, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     font-weight: 600;
   }
   /* Tono tierra oscurecido para texto manuscrito legible sobre fondos

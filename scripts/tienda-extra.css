@@ -1,0 +1,19 @@
+/* Agregados de la tienda real que el prototipo no tenía, con el mismo estilo. */
+:root{min-height:100vh}
+.talles{display:flex;flex-wrap:wrap;gap:8px}
+.talles button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;min-width:46px}
+.talles button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.talles button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.add.elegir{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.add.elegir:hover{background:var(--acc-soft);color:var(--acc-ink)}
+.cargando{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+.alias{display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;text-align:left}
+.alias b{font-size:17px;letter-spacing:.2px}
+.pie-acceso{color:inherit;opacity:.75}
+.legal .completar{background:var(--acc-soft);color:var(--acc-ink);border-radius:6px;padding:0 4px}
+/* El reset de Tailwind (globals.css) les saca márgenes, viñetas y subrayado a
+   textos y links; acá se devuelven donde el prototipo los usaba. */
+.ok-box h2{margin:0;font-size:21px}
+.legal p{margin:0 0 12px}.legal ul,.legal ol{margin:0 0 12px;padding-left:22px;list-style:disc}
+.pie a,.legal a,.legal-ok a,.migas a{text-decoration:underline}
+.pie .logo,.legal-nav a,a.btn-g,a.btn-p,.btn-arrep{text-decoration:none}

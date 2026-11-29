@@ -1,40 +1,18 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Playfair_Display, Montserrat, JetBrains_Mono, Caveat } from 'next/font/google';
 import { CartProvider } from '@/lib/cart-context';
-import { WishlistProvider } from '@/lib/wishlist-context';
 import { AuthProvider } from '@/lib/auth-context';
 import { Toaster } from '@/components/ui/toaster';
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  weight: ['400', '500', '600', '700', '800'],
-});
-
-const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-display',
-  weight: ['400', '500', '600', '700', '800', '900'],
-  style: ['normal', 'italic'],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-});
-
-const scriptFont = Caveat({
-  subsets: ['latin'],
-  variable: '--font-script',
-  weight: ['500', '600', '700'],
-  style: 'normal',
-});
-
 export const metadata: Metadata = {
-  title: 'Myluz - Tienda Online',
-  description: 'Tu tienda de confianza: variedad de rubros y productos, sin vueltas.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://myluz.com.ar'),
+  title: 'Myluz · Multirubro en Junín, Mendoza',
+  description:
+    'Bazar, perfumería, zapatería, librería, juguetería y mucho más. Comprá online con envío a toda Mendoza o retiro en el local en Junín. 3 cuotas sin interés.',
+  openGraph: { siteName: 'Myluz', locale: 'es_AR', type: 'website' },
 };
+
+export const viewport = { themeColor: '#a8252f' };
 
 export default function RootLayout({
   children,
@@ -42,14 +20,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" suppressHydrationWarning>
-      <body className={`${montserrat.variable} ${playfairDisplay.variable} ${jetbrainsMono.variable} ${scriptFont.variable} font-sans`}>
+    <html lang="es-AR" suppressHydrationWarning>
+      <body className="font-sans">
         <AuthProvider>
           <CartProvider>
-            <WishlistProvider>
-              {children}
-              <Toaster />
-            </WishlistProvider>
+            {children}
+            <Toaster />
           </CartProvider>
         </AuthProvider>
       </body>

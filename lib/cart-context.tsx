@@ -1,7 +1,6 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import type { Product } from './supabase';
 
 export type CartVariant = {
   id: string;
@@ -11,8 +10,13 @@ export type CartVariant = {
   image_url: string | null;
 };
 
+// Lo mínimo del producto que se guarda en el carrito. El precio guardado es
+// solo de respaldo: la tienda muestra el del catálogo actual y el servidor
+// recalcula todo al confirmar el pedido.
+export type CartProduct = { id: string; name: string; price: number; images: string[]; code?: string | null };
+
 export type CartItem = {
-  product: Product;
+  product: CartProduct;
   quantity: number;
   variant?: CartVariant;
 };
@@ -25,7 +29,7 @@ export function cartLineKey(productId: string, variantId?: string) {
 
 type CartContextType = {
   items: CartItem[];
-  addItem: (product: Product, quantity?: number, variant?: CartVariant) => void;
+  addItem: (product: CartProduct, quantity?: number, variant?: CartVariant) => void;
   removeItem: (productId: string, variantId?: string) => void;
   updateQuantity: (productId: string, quantity: number, variantId?: string) => void;
   clearCart: () => void;
@@ -58,7 +62,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [items, hydrated]);
 
-  const addItem = useCallback((product: Product, quantity = 1, variant?: CartVariant) => {
+  const addItem = useCallback((full: CartProduct, quantity = 1, variant?: CartVariant) => {
+    const product: CartProduct = { id: full.id, name: full.name, price: full.price, images: full.images?.slice(0, 1) ?? [], code: full.code ?? null };
     setItems(prev => {
       const key = cartLineKey(product.id, variant?.id);
       const existing = prev.find(i => cartLineKey(i.product.id, i.variant?.id) === key);
@@ -71,7 +76,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, { product, quantity, variant }];
     });
-    setCartOpen(true);
   }, []);
 
   const removeItem = useCallback((productId: string, variantId?: string) => {

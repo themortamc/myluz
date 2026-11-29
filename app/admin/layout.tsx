@@ -17,16 +17,23 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   // las rutas /api correspondientes); esto es una segunda barrera para que
   // un empleado ni siquiera pueda entrar a la pantalla escribiendo la URL.
   const isAdminOnlyPage = pathname.startsWith('/admin/pagos') || pathname.startsWith('/admin/usuarios');
+  // Un revendedor también tiene cuenta (para ver sus precios en la tienda),
+  // pero el panel es solo del personal del negocio.
+  const isStaff = profile?.role === 'admin' || profile?.role === 'empleado';
 
   useEffect(() => {
     if (!loading && !session && !isLoginPage) {
       router.replace('/admin');
       return;
     }
+    if (!loading && profile && !isStaff && !isLoginPage) {
+      router.replace('/');
+      return;
+    }
     if (!loading && profile && isAdminOnlyPage && profile.role !== 'admin') {
       router.replace('/admin/dashboard');
     }
-  }, [session, profile, loading, isLoginPage, isAdminOnlyPage, router]);
+  }, [session, profile, loading, isLoginPage, isAdminOnlyPage, isStaff, router]);
 
   if (isLoginPage) {
     return <>{children}</>;
@@ -40,7 +47,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
 
-  if (!session || !profile) {
+  if (!session || !profile || !isStaff) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
