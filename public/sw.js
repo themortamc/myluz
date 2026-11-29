@@ -13,7 +13,7 @@ self.addEventListener('push', (event) => {
   const options = {
     body: data.body || '',
     icon: '/icons/icon-192.png',
-    data: { url: data.url || '/admin/pedidos' },
+    data: { url: data.url || '/admin?tab=ped' },
   };
   if (data.tag) {
     options.tag = data.tag;
@@ -25,7 +25,7 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || '/admin/pedidos';
+  const url = (event.notification.data && event.notification.data.url) || '/admin?tab=ped';
 
   event.waitUntil(
     (async () => {

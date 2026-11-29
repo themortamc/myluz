@@ -1,9 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { BellOff, BellRing, Loader2, Smartphone } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth-context';
 
 type Status = 'loading' | 'unsupported' | 'ios-install' | 'denied' | 'off' | 'on';
@@ -17,7 +14,7 @@ function urlBase64ToUint8Array(base64: string): Uint8Array {
   return out;
 }
 
-export function PushNotificationsCard() {
+export function Avisos() {
   const { session, profile } = useAuth();
   const [status, setStatus] = useState<Status>('loading');
   const [busy, setBusy] = useState(false);
@@ -140,48 +137,33 @@ export function PushNotificationsCard() {
     }
   }
 
-  // Solo la dueña recibe los avisos de compras.
+  // Solo el dueño recibe los avisos de compras.
   if (profile?.role !== 'admin') return null;
 
   return (
-    <Card>
-      <CardContent className="pt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            {status === 'on' ? <BellRing className="h-5 w-5" /> : <BellOff className="h-5 w-5" />}
-          </div>
-          <div>
-            <p className="font-semibold">Avisos de compras en este dispositivo</p>
-            <p className="text-sm text-muted-foreground">
-              {status === 'on' &&
-                'Activados: te llega una notificación cada vez que alguien compra en la tienda.'}
-              {status === 'off' &&
-                'Activalos para que este celular o compu te avise apenas alguien compre.'}
-              {status === 'loading' && 'Revisando...'}
-              {status === 'denied' &&
-                'Bloqueaste las notificaciones de este sitio. Habilitalas desde los permisos del navegador (el candado junto a la dirección) y volvé a intentar.'}
-              {status === 'unsupported' &&
-                'Este navegador no permite notificaciones. Probá con Chrome o Edge.'}
-              {status === 'ios-install' &&
-                'En iPhone: abrí este sitio en Safari, tocá Compartir → "Agregar a inicio", abrí la tienda desde el ícono nuevo y activá los avisos desde acá.'}
-            </p>
-            {message && <p className="mt-1 text-sm text-primary">{message}</p>}
-          </div>
-        </div>
-
-        {status === 'off' && (
-          <Button onClick={enable} disabled={busy || !token} className="shrink-0">
-            {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Smartphone className="mr-2 h-4 w-4" />}
-            Activar avisos
-          </Button>
-        )}
-        {status === 'on' && (
-          <Button variant="outline" onClick={disable} disabled={busy} className="shrink-0">
-            {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Desactivar
-          </Button>
-        )}
-      </CardContent>
-    </Card>
+    <div className="dlg tarjeta">
+      <h2>Avisos de compras en este dispositivo</h2>
+      <p className="nota">
+        {status === 'on' && 'Activados: te llega una notificación cada vez que alguien compra en la tienda.'}
+        {status === 'off' && 'Activalos para que este celular o compu te avise apenas alguien compre.'}
+        {status === 'loading' && 'Revisando…'}
+        {status === 'denied' &&
+          'Bloqueaste las notificaciones de este sitio. Habilitalas desde los permisos del navegador (el candado junto a la dirección) y volvé a intentar.'}
+        {status === 'unsupported' && 'Este navegador no permite notificaciones. Probá con Chrome.'}
+        {status === 'ios-install' &&
+          'En iPhone: abrí este sitio en Safari, tocá Compartir → "Agregar a inicio", abrí la tienda desde el ícono nuevo y activá los avisos desde acá.'}
+      </p>
+      {message && <p className="nota">{message}</p>}
+      {status === 'off' && (
+        <button className="cta" type="button" onClick={enable} disabled={busy || !token}>
+          {busy ? 'Activando…' : 'Activar avisos'}
+        </button>
+      )}
+      {status === 'on' && (
+        <button className="btn-g" type="button" onClick={disable} disabled={busy}>
+          Desactivar
+        </button>
+      )}
+    </div>
   );
 }

@@ -70,6 +70,7 @@ type Ctx = {
   abrirDialogo: (d: null | 'cuenta' | 'checkout') => void;
   salirRevendedor: () => Promise<void>;
   recargarSesion: () => Promise<void>;
+  recargarCatalogo: () => Promise<void>;
 };
 
 const TiendaContext = createContext<Ctx | null>(null);
@@ -98,24 +99,22 @@ export function TiendaProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   // Catálogo, categorías y reglas (descuento, cuotas, envío gratis).
-  useEffect(() => {
-    let vivo = true;
-    (async () => {
+  const recargarCatalogo = useCallback(async () => {
+    {
       const [prods, cats, settings] = await Promise.all([
         fetchAllRows<TiendaProduct>(() => supabase.from('products').select(PRODUCT_COLUMNS).order('name').order('id')),
         supabase.from('categories').select('*').order('name'),
         supabase.from('store_settings').select('descuento_contado, cuotas_sin_interes, envio_gratis_desde').maybeSingle(),
       ]);
-      if (!vivo) return;
       setProductos(prods.map((p) => ({ ...p, price: Number(p.price), images: p.images ?? [] })));
       setCategorias((cats.data as Category[]) ?? []);
       setRules(rulesFromSettings(settings.data));
       setCargando(false);
-    })();
-    return () => {
-      vivo = false;
-    };
+    }
   }, []);
+  useEffect(() => {
+    recargarCatalogo();
+  }, [recargarCatalogo]);
 
   // Sesión: solo un revendedor APROBADO cambia los precios que se ven.
   const cargarRevendedor = useCallback(async (s: Session | null) => {
@@ -198,6 +197,7 @@ export function TiendaProvider({ children }: { children: React.ReactNode }) {
     abrirDialogo,
     salirRevendedor,
     recargarSesion,
+    recargarCatalogo,
   };
 
   return (

@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { consumePendingOauthState, saveMercadoPagoTokens } from '@/lib/server/mercadopago-connection';
 import { getServerEnv } from '@/lib/server/env';
 
+// Lee request.url: nunca se pre-arma como estática.
+export const dynamic = 'force-dynamic';
+
 // GET /api/mercadopago/oauth/callback
 // Mercado Pago redirects the client's browser here after they log in to
 // their own account and authorize the connection. We never see their
@@ -10,7 +13,7 @@ import { getServerEnv } from '@/lib/server/env';
 export async function GET(request: Request) {
   const rawSiteUrl = await getServerEnv('NEXT_PUBLIC_SITE_URL');
   const siteUrl = rawSiteUrl?.replace(/\/$/, '') ?? new URL(request.url).origin;
-  const adminPagosUrl = `${siteUrl}/admin/pagos`;
+  const adminPagosUrl = `${siteUrl}/admin?tab=ajustes`;
 
   try {
     const url = new URL(request.url);
@@ -20,22 +23,22 @@ export async function GET(request: Request) {
 
     if (errorParam) {
       // The client cancelled the authorization on Mercado Pago's side.
-      return NextResponse.redirect(`${adminPagosUrl}?mp_error=cancelado`);
+      return NextResponse.redirect(`${adminPagosUrl}&mp_error=cancelado`);
     }
 
     if (!code || !state) {
-      return NextResponse.redirect(`${adminPagosUrl}?mp_error=faltan_datos`);
+      return NextResponse.redirect(`${adminPagosUrl}&mp_error=faltan_datos`);
     }
 
     const stateIsValid = await consumePendingOauthState(state);
     if (!stateIsValid) {
-      return NextResponse.redirect(`${adminPagosUrl}?mp_error=estado_invalido`);
+      return NextResponse.redirect(`${adminPagosUrl}&mp_error=estado_invalido`);
     }
 
     const clientId = await getServerEnv('MERCADOPAGO_CLIENT_ID');
     const clientSecret = await getServerEnv('MERCADOPAGO_CLIENT_SECRET');
     if (!clientId || !clientSecret) {
-      return NextResponse.redirect(`${adminPagosUrl}?mp_error=no_configurado`);
+      return NextResponse.redirect(`${adminPagosUrl}&mp_error=no_configurado`);
     }
 
     const redirectUri = `${siteUrl}/api/mercadopago/oauth/callback`;
@@ -56,14 +59,14 @@ export async function GET(request: Request) {
 
     if (!tokenRes.ok || !tokenData.access_token) {
       console.error('Error exchanging Mercado Pago OAuth code:', tokenData);
-      return NextResponse.redirect(`${adminPagosUrl}?mp_error=token_fallo`);
+      return NextResponse.redirect(`${adminPagosUrl}&mp_error=token_fallo`);
     }
 
     await saveMercadoPagoTokens(tokenData);
 
-    return NextResponse.redirect(`${adminPagosUrl}?mp_connected=1`);
+    return NextResponse.redirect(`${adminPagosUrl}&mp_connected=1`);
   } catch (error) {
     console.error('Error in Mercado Pago OAuth callback:', error);
-    return NextResponse.redirect(`${adminPagosUrl}?mp_error=inesperado`);
+    return NextResponse.redirect(`${adminPagosUrl}&mp_error=inesperado`);
   }
 }

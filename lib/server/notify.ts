@@ -66,7 +66,7 @@ export async function notifyOrderOnce(supabaseAdmin: any, orderId: string) {
     const payload = {
       title: `Nueva compra: ${formatMoney(order.total)}`,
       body: `${order.customer_name}\n${itemsText}${extra}\n${pago} · ${entrega}`,
-      url: '/admin/pedidos',
+      url: '/admin?tab=ped',
       tag: `order-${order.id}`,
     };
 

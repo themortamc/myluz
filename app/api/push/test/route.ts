@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     const result = await sendPush(sub, {
       title: 'Avisos activados',
       body: 'Así vas a ver las notificaciones cuando alguien compre.',
-      url: '/admin/pedidos',
+      url: '/admin?tab=ped',
       tag: 'test',
     });
 

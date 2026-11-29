@@ -227,3 +227,8 @@
 .ml .legal p{margin:0 0 12px}.ml .legal ul,.ml .legal ol{margin:0 0 12px;padding-left:22px;list-style:disc}
 .ml .pie a,.ml .legal a,.ml .legal-ok a,.ml .migas a{text-decoration:underline}
 .ml .pie .logo,.ml .legal-nav a,.ml a.btn-g,.ml a.btn-p,.ml .btn-arrep{text-decoration:none}
+
+/* Panel: pestaña Ajustes (no estaba en el prototipo; mismas tarjetas). */
+.ml .ajustes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start;margin-top:8px}
+.ml .ajustes .tarjeta{width:100%}
+.ml .ajustes h2{margin:0;font-size:18px}

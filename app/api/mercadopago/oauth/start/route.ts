@@ -3,7 +3,7 @@ import { createPendingOauthState, requireAdmin } from '@/lib/server/mercadopago-
 import { getServerEnv } from '@/lib/server/env';
 
 // POST /api/mercadopago/oauth/start
-// Called from /admin/pagos with the logged-in admin's Supabase access token
+// Called from /admin (Ajustes) with the logged-in admin's Supabase access token
 // in the Authorization header. Returns the Mercado Pago authorization URL;
 // the browser then navigates there directly (window.location.href).
 export async function POST(request: Request) {

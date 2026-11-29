@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Myluz',
     short_name: 'Myluz',
     description: 'Tienda online y panel de administración',
-    start_url: '/admin/dashboard',
+    start_url: '/admin',
     scope: '/',
     display: 'standalone',
     background_color: '#faf8f3',
