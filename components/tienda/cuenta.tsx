@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useTienda } from './store';
+import { WHATSAPP_NUMBER } from '@/lib/contact';
 
 // Diálogo "Revendedores" (ingresar / registrarme), igual al del prototipo
 // pero con Supabase Auth. Al registrarse, el perfil queda 'pendiente' (lo
@@ -119,6 +120,16 @@ export function DialogoCuenta() {
                 Contraseña
                 <input name="pass" type="password" required autoComplete="current-password" />
               </label>
+              {WHATSAPP_NUMBER && (
+                <a
+                  className="olvide"
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola, soy revendedor y me olvidé la contraseña de la tienda. Mi email es: ')}`}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  ¿Olvidaste tu contraseña? Escribinos por WhatsApp
+                </a>
+              )}
             </>
           ) : (
             <>

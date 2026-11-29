@@ -141,6 +141,8 @@ export function PanelProductos() {
 
 export function PanelRevendedores() {
   const { toast } = useTienda();
+  const { profile, session } = useAuth();
+  const esDueno = profile?.role === 'admin';
   const [lista, setLista] = useState<Profile[] | null>(null);
 
   const cargar = useCallback(
@@ -162,6 +164,22 @@ export function PanelRevendedores() {
     if (error) return toast('No se pudo guardar');
     toast(estado === 'aprobado' ? `${m.negocio || m.nombre || m.email} ya ve sus precios de revendedor` : 'Cuenta sin acceso a precios de revendedor');
     cargar();
+  };
+
+  // El revendedor que se olvidó la contraseña le escribe al negocio; el dueño
+  // le pone una nueva desde acá (los mails de Supabase no llegan a clientes).
+  const nuevaClave = async (m: Profile) => {
+    const clave = window.prompt(`Nueva contraseña para ${m.negocio || m.nombre || m.email} (mínimo 8 caracteres):`)?.trim();
+    if (!clave) return;
+    if (clave.length < 8) return toast('La contraseña tiene que tener al menos 8 caracteres');
+    const r = await fetch(`/api/admin/users/${m.id}`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', Authorization: `Bearer ${session?.access_token ?? ''}` },
+      body: JSON.stringify({ password: clave }),
+    })
+      .then((x) => x.json())
+      .catch(() => null);
+    toast(r?.success ? 'Listo. Pasale la contraseña nueva por WhatsApp' : r?.error || 'No se pudo cambiar la contraseña');
   };
 
   const wa = (tel: string) => `https://wa.me/${tel.replace(/\D/g, '').replace(/^0/, '549')}`;
@@ -190,6 +208,11 @@ export function PanelRevendedores() {
               {m.estado !== 'rechazado' && (
                 <button className="btn-g" type="button" onClick={() => cambiar(m, 'rechazado')}>
                   {m.estado === 'aprobado' ? 'Quitar acceso' : 'Rechazar'}
+                </button>
+              )}
+              {esDueno && (
+                <button className="btn-g" type="button" onClick={() => nuevaClave(m)}>
+                  Nueva contraseña
                 </button>
               )}
             </div>
