@@ -18,7 +18,7 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
-function Ingreso() {
+function Ingreso({ sinPermiso }: { sinPermiso: boolean }) {
   const { signIn } = useAuth();
   const [error, setError] = useState(false);
   const [enviando, setEnviando] = useState(false);
@@ -44,10 +44,16 @@ function Ingreso() {
           Contraseña
           <input name="pass" type="password" required autoComplete="current-password" />
         </label>
-        {error && (
+        {error ? (
           <p className="error" role="alert">
             Usuario o contraseña incorrectos.
           </p>
+        ) : (
+          sinPermiso && (
+            <p className="error" role="alert">
+              Esta cuenta no tiene permiso para entrar al panel. Pedile al dueño que te habilite.
+            </p>
+          )
         )}
         <button className="cta" disabled={enviando}>
           {enviando ? 'Un momento…' : 'Ingresar'}
@@ -75,7 +81,7 @@ function Panel() {
   if (loading) return <p className="nota">Cargando…</p>;
   // Un revendedor también tiene cuenta, pero el panel es solo del personal.
   const esPersonal = profile?.role === 'admin' || profile?.role === 'empleado';
-  if (!session || !esPersonal) return <Ingreso />;
+  if (!session || !esPersonal) return <Ingreso sinPermiso={!!session && !esPersonal} />;
 
   const elegir = (t: Tab) => {
     setTab(t);
