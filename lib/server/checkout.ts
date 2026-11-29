@@ -133,7 +133,7 @@ export async function loadCart(
 
   const { data: products, error } = await db
     .from('products')
-    .select('id, name, description, price, stock, images, category_id, has_variants, weight_kg, length_cm, width_cm, height_cm')
+    .select('id, name, description, price, stock, stock_visible, images, category_id, has_variants, weight_kg, length_cm, width_cm, height_cm')
     .in('id', productIds);
   if (error) throw new CheckoutError('No pudimos leer los productos. Probá de nuevo.', 500);
 
@@ -177,7 +177,8 @@ export async function loadCart(
   let anyResellerPrice = false;
   for (const line of lines) {
     const p = byId.get(line.product_id);
-    if (!p) throw new CheckoutError('Un producto del carrito ya no está disponible. Sacalo y probá de nuevo.', 409);
+    // stock_visible = 0 es un producto oculto de la tienda: no se vende por la web.
+    if (!p || p.stock_visible === 0) throw new CheckoutError('Un producto del carrito ya no está disponible. Sacalo y probá de nuevo.', 409);
     const v = line.variant_id ? variantById.get(line.variant_id) : null;
     if (line.variant_id && (!v || v.product_id !== p.id)) {
       throw new CheckoutError(`El talle elegido de "${p.name}" ya no está disponible.`, 409);
@@ -187,7 +188,9 @@ export async function loadCart(
       const sinStock = v
         ? Number(v.stock) < (wantedByVariant.get(v.id) ?? 0)
         : Number(p.stock) < (wantedByProduct.get(p.id) ?? 0);
-      if (sinStock) {
+      // El stock visible es el tope que el negocio deja vender por la web.
+      const sobreVisible = p.stock_visible != null && Number(p.stock_visible) < (wantedByProduct.get(p.id) ?? 0);
+      if (sinStock || sobreVisible) {
         const que = v ? `"${p.name}" (${v.group_name} ${v.label})` : `"${p.name}"`;
         throw new CheckoutError(`No hay stock suficiente de ${que}. Bajá la cantidad o sacalo del carrito.`, 409);
       }

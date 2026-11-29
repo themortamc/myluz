@@ -6,10 +6,14 @@ import { CheckoutError, quoteCheckout } from '../lib/server/checkout';
 const P1 = '11111111-1111-4111-8111-111111111111';
 const P2 = '22222222-2222-4222-8222-222222222222';
 const V1 = '33333333-3333-4333-8333-333333333333';
+const P3 = '44444444-4444-4444-8444-444444444444';
+const P4 = '55555555-5555-4555-8555-555555555555';
 const tables: Record<string, any[]> = {
   products: [
     { id: P1, name: 'Zapatilla', description: null, price: 45000, stock: 5, images: [], category_id: null, has_variants: true, weight_kg: 1 },
     { id: P2, name: 'Ojota', description: null, price: 10000, stock: 1, images: [], category_id: null, has_variants: false, weight_kg: 0.3 },
+    { id: P3, name: 'Escoba', description: null, price: 8000, stock: 10, stock_visible: 0, images: [], category_id: null, has_variants: false, weight_kg: 1 },
+    { id: P4, name: 'Balde', description: null, price: 9000, stock: 10, stock_visible: 2, images: [], category_id: null, has_variants: false, weight_kg: 1 },
   ],
   product_variants: [{ id: V1, product_id: P1, group_name: 'Talle', label: '40', image_url: null, stock: 2 }],
   product_reseller_prices: [{ product_id: P1, price: 30000 }],
@@ -79,5 +83,12 @@ describe('cotización del pedido (servidor)', () => {
     await expect(
       quoteCheckout(fakeDb(), { items: [{ product_id: P1, quantity: 1 }], delivery: 'retiro', paymentMethod: 'transferencia' })
     ).rejects.toThrow(/talle/);
+  });
+
+  it('producto oculto (stock visible 0) no se vende, y no se pasa del stock visible', async () => {
+    await expect(quoteCheckout(fakeDb(), { items: [{ product_id: P3, quantity: 1 }], delivery: 'retiro', paymentMethod: 'transferencia' })).rejects.toThrow(/ya no está disponible/);
+    await expect(quoteCheckout(fakeDb(), { items: [{ product_id: P4, quantity: 3 }], delivery: 'retiro', paymentMethod: 'transferencia' })).rejects.toThrow(/No hay stock suficiente/);
+    const q = await quoteCheckout(fakeDb(), { items: [{ product_id: P4, quantity: 2 }], delivery: 'retiro', paymentMethod: 'transferencia' });
+    expect(q.total).toBe(18000);
   });
 });
