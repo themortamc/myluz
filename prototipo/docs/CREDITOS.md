@@ -45,3 +45,17 @@ Fotos de [Pixabay](https://pixabay.com), bajo la [licencia de contenido de Pixab
 | ZA-9203 | [stux](https://pixabay.com/photos/beach-sand-sea-sandy-beach-3369140/) |
 | ZA-9204 | [reimoon0](https://pixabay.com/photos/slipper-indoor-shoes-living-room-704705/) |
 | ZA-9205 | [JillWellington](https://pixabay.com/photos/rain-boots-umbrella-wet-791893/) |
+
+## Fotos de Wikimedia Commons (agregadas 2026-12-03)
+
+| Producto | Fuente y licencia |
+|---|---|
+| MA-1101 | [Leather handbag by Les cuirs d'Agathe](https://commons.wikimedia.org/wiki/File:Leather_handbag_by_Les_cuirs_d%27Agathe_(DSC07738).jpg), CC BY 4.0 |
+| MA-1102 | [Leather bi-fold wallet by Eugene Pik](https://commons.wikimedia.org/wiki/File:Leather_bi-fold_wallet_by_Eugene_Pik_(2021)_04.jpg), CC BY-SA 4.0 |
+| MA-1103 | [Fannypack1a](https://commons.wikimedia.org/wiki/File:Fannypack1a.jpg), CC BY-SA 3.0 |
+| BL-1201 | [Bed in Seattle hotel](https://commons.wikimedia.org/wiki/File:Bed_in_Seattle_hotel.jpg), CC BY-SA 2.0 |
+| BL-1202 | [Zusammengelegte Handtücher](https://commons.wikimedia.org/wiki/File:Zusammengelegte_Handt%C3%BCcher.jpg), dominio público |
+| BL-1203 | [Duvet Dormeo](https://commons.wikimedia.org/wiki/File:Duvet_Dormeo.jpg), CC BY-SA 4.0 |
+| BL-1204 | [Table-cloth 2008-1](https://commons.wikimedia.org/wiki/File:Table-cloth_2008-1.jpg), CC BY-SA 3.0 |
+| CO-1301 | [Hahn Stainless Pan Range](https://commons.wikimedia.org/wiki/File:Hahn_Stainless_Pan_Range.jpg), CC BY 2.0 |
+| TE-1401 | [18oz Thermos hydration bottle](https://commons.wikimedia.org/wiki/File:18oz_Thermos_hydration_bottle.jpg), CC BY 4.0 |
