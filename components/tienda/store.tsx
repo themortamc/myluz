@@ -178,12 +178,17 @@ export function TiendaProvider({ children }: { children: React.ReactNode }) {
 
   const catMap = useMemo(() => new Map(categorias.map((c) => [c.id, c])), [categorias]);
   const catDe = useCallback((id: string | null) => (id ? catMap.get(id) : undefined), [catMap]);
+  // El menú muestra solo categorías con productos a la venta (las vacías se crean antes de cargar el catálogo).
+  const categoriasConProductos = useMemo(
+    () => categorias.filter((c) => productos.some((p) => visible(p) && (p.category_id === c.id || p.subcategory_id === c.id))),
+    [categorias, productos]
+  );
 
   const value: Ctx = {
     filtro,
     setFiltro,
     productos,
-    categorias,
+    categorias: categoriasConProductos,
     cargando,
     rules,
     revendedor,
