@@ -41,7 +41,7 @@ function Intro() {
             <br />
             en un solo lugar
           </h1>
-          <p>Bazar, perfumería, zapatería, librería, juguetería y mucho más. Pedí online y recibilo en toda Mendoza o retiralo en el local.</p>
+          <p>Calzado, bazar y cocina, blanquería, perfumería, marroquinería y mucho más. Pedí online y recibilo en toda Mendoza o retiralo en el local.</p>
           <div className="hero-cta">
             <a className="btn-p" href="#grilla">
               Ver productos

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://myluz.com.ar'),
   title: 'Myluz · Multirubro en Junín, Mendoza',
   description:
-    'Bazar, perfumería, zapatería, librería, juguetería y mucho más. Comprá online con envío a toda Mendoza o retiro en el local en Junín. 3 cuotas sin interés.',
+    'Calzado, bazar y cocina, blanquería, perfumería, marroquinería y mucho más. Comprá online con envío a toda Mendoza o retiro en el local en Junín. 3 cuotas sin interés.',
   openGraph: { siteName: 'Myluz', locale: 'es_AR', type: 'website' },
 };
 
