@@ -238,3 +238,4 @@
 
 /* Diálogo de revendedores: link "¿Olvidaste tu contraseña?". */
 .ml .olvide{font-size:13px;color:var(--muted,#6b6b6b);text-decoration:underline;align-self:flex-start}
+.ml .ficha-wa{display:inline-flex;justify-content:center;margin-top:12px;width:100%;border-radius:12px;padding:12px 14px}

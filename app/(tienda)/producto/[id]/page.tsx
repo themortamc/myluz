@@ -8,6 +8,7 @@ import { useCart } from '@/lib/cart-context';
 import { cdnImageUrl } from '@/components/cdn-img';
 import { BloquePrecios, Tarjeta } from '@/components/tienda/tarjeta';
 import { pesos, stockDe, useTienda, visible } from '@/components/tienda/store';
+import { WHATSAPP_NUMBER } from '@/lib/contact';
 
 export default function FichaPage() {
   const { id } = useParams<{ id: string }>();
@@ -144,6 +145,18 @@ export default function FichaPage() {
                 {p.has_variants && !v ? `Elegí el ${grupo.toLowerCase()}` : 'Agregar al pedido'}
               </button>
             </div>
+          )}
+          {WHATSAPP_NUMBER && (p.has_variants || c?.slug === 'calzado') && (
+            <a
+              className="btn-g ficha-wa"
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                `Hola! Quiero consultar talles y colores de ${p.name}${p.code ? ` (Cód. ${p.code})` : ''}: ${window.location.href}`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Consultar talle y color por WhatsApp
+            </a>
           )}
           <div className="desc">
             <h2>Descripción</h2>
